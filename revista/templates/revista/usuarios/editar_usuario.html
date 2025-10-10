@@ -1,0 +1,20 @@
+{% extends 'revista/base.html' %}
+
+{% block title %}Editar Usuario{% endblock %}
+
+{% block content %}
+<h2>Editar Usuario: {{ usuario.username }}</h2>
+
+<form method="post" class="mt-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" name="accion" value="actualizar" class="btn btn-primary">Actualizar</button>
+  <a href="{% url 'lista_usuarios' %}" class="btn btn-secondary">Cancelar</a>
+  
+  <!-- Botón para eliminar usuario -->
+  <button type="submit" name="accion" value="eliminar" class="btn btn-danger float-end"
+          onclick="return confirm('¿Estás seguro de eliminar este usuario?');">
+    Eliminar Usuario
+  </button>
+</form>
+{% endblock %}

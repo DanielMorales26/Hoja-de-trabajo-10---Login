@@ -19,11 +19,19 @@
         <li class="nav-item"><a class="nav-link" href="{% url 'crear_articulo' %}">➕ Crear artículo</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'autorizadores' %}">Administradores</a></li>
         <li class="nav-item"><a class="nav-link" href="{% url 'acerca' %}">Acerca</a></li>
+
         {% if user.is_authenticated %}
           <li class="nav-item"><span class="nav-link">👤 {{ user.username }}</span></li>
+
+          <!-- Menú de Usuarios -->
+          <li class="nav-item"><a class="nav-link" href="{% url 'lista_usuarios' %}">Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'crear_usuario' %}">➕ Crear usuario</a></li>
+
+          <!-- Revisar artículos solo para autorizadores -->
           {% if es_autorizador %}
             <li class="nav-item"><a class="nav-link" href="{% url 'revisar_articulos' %}">📝 Revisar artículos</a></li>
           {% endif %}
+
           <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">🚪 Salir</a></li>
         {% else %}
           <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">🔑 Login</a></li>
@@ -35,8 +43,12 @@
 
 <div class="container mt-4">
   {% for message in messages %}
-    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
   {% endfor %}
+
   {% block content %}{% endblock %}
 </div>
 

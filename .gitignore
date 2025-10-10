@@ -5,6 +5,7 @@ __pycache__/
 *.pyd
 *.pyc
 *.log
+*.coverage
 
 # Virtual environments
 env/
@@ -18,11 +19,8 @@ media/
 staticfiles/
 *.pot
 *.mo
-*.log
-*.coverage
-*.pyc
 
-# IDEs
+# IDEs / Editors
 .vscode/
 .idea/
 *.sublime-project
@@ -32,5 +30,5 @@ staticfiles/
 .DS_Store
 Thumbs.db
 
-# MySQL dump or other database files
+# Database dumps
 *.sql

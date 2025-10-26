@@ -1,4 +1,6 @@
+# ----------------------------
 # Python
+# ----------------------------
 __pycache__/
 *.py[cod]
 *.pyo
@@ -7,12 +9,16 @@ __pycache__/
 *.log
 *.coverage
 
+# ----------------------------
 # Virtual environments
+# ----------------------------
 env/
 venv/
 .venv/
 
+# ----------------------------
 # Django
+# ----------------------------
 *.sqlite3
 db.sqlite3
 media/
@@ -20,15 +26,29 @@ staticfiles/
 *.pot
 *.mo
 
+# ----------------------------
 # IDEs / Editors
+# ----------------------------
 .vscode/
 .idea/
 *.sublime-project
 *.sublime-workspace
 
-# OS files
+# ----------------------------
+# Operating System files
+# ----------------------------
 .DS_Store
 Thumbs.db
 
-# Database dumps
+# ----------------------------
+# Database dumps / exports
+# ----------------------------
 *.sql
+
+# ----------------------------
+# Additional recommended ignores
+# ----------------------------
+*.log.*
+*.bak
+*.tmp
+*.swp

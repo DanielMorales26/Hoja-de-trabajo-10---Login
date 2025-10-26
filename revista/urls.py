@@ -17,9 +17,9 @@ urlpatterns = [
     path('estudiantes/crear/', views.crear_estudiante, name='crear_estudiante'),
 
     # ---------- USUARIOS ----------
-    path('usuarios/', views.lista_usuarios, name='lista_usuarios'),              # Listar usuarios
-    path('usuarios/crear/', views.crear_usuario, name='crear_usuario'),          # Crear usuario
-    path('usuarios/<int:user_id>/editar/', views.editar_usuario, name='editar_usuario'),  # Editar usuario
+    path('usuarios/', views.lista_usuarios, name='lista_usuarios'),
+    path('usuarios/crear/', views.crear_usuario, name='crear_usuario'),
+    path('usuarios/<int:user_id>/editar/', views.editar_usuario, name='editar_usuario'),
 
     # ---------- AUTORIZADORES ----------
     path('autorizadores/', views.lista_autorizadores, name='autorizadores'),
